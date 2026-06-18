@@ -47,7 +47,7 @@ const SingleTodo = ({ index, todo, todos, setTodos }: Props) => {
         <form
           className={`todos-single ${snapshot.isDragging ? 'drag' : ''}`}
           ref={provided.innerRef}
-          {...provided.draggableProps}
+          {...provided.draggableProps} //follows your cursor/finger in real time
           {...provided.dragHandleProps}
           action=""
           onSubmit={handleEdit}

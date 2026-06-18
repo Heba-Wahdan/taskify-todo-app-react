@@ -7,25 +7,26 @@ import { DragDropContext, type DropResult } from '@hello-pangea/dnd'
 import { useEffect } from 'react'
 
 function App() {
-  // Change these 2 lines:
-  const [todos, setTodos] = useState<Todo[]>(() => {
-    const saved = localStorage.getItem('todos')
+  //Part 1 — Loading on startup
+  const [todos, setTodos] = useState<Todo[]>(() => { // called a lazy initializer, react runs it once, on startup
+    const saved = localStorage.getItem('todos') // looks for something saved under the key "todos"
     return saved ? JSON.parse(saved) : []
   })
 
-  const [completedTodos, setCompetedTodos] = useState<Todo[]>(() => {
-    const saved = localStorage.getItem('completedTodos')
+  const [completedTodos, setCompetedTodos] = useState<Todo[]>(() => { 
+    const saved = localStorage.getItem('completedTodos') 
     return saved ? JSON.parse(saved) : []
   })
 
-  // Add these 2 useEffects anywhere in the component:
+  //Part 2 — Saving on every change
   useEffect(() => {
-    localStorage.setItem('todos', JSON.stringify(todos))
+    localStorage.setItem('todos', JSON.stringify(todos))  // converts your array of objects into a plain string, then saves data under the key "todos"
   }, [todos])
 
   useEffect(() => {
     localStorage.setItem('completedTodos', JSON.stringify(completedTodos))
   }, [completedTodos])
+
 
   const handleClick = (todo: string) => {
     setTodos([...todos, { id: Date.now(), todo, isDone: false }])
